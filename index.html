@@ -307,11 +307,61 @@
       border-radius: 7px;
       margin-bottom: 8px;
     }
-    .say-text {
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.42;
+    .phase-pill {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #5ce1f5;
+      background: rgba(34, 193, 220, 0.16);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .cue-headline {
+      font-size: 16px;
+      font-weight: 740;
+      letter-spacing: -0.02em;
       color: #fff;
+      margin-bottom: 6px;
+    }
+    .say-text {
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.42;
+      color: rgba(243, 244, 248, 0.82);
+    }
+    .arc-trail {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+    .arc-pill {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2.5px 7.5px;
+      border-radius: 999px;
+    }
+    .arc-pill.next {
+      color: #d8b4fe;
+      background: rgba(155, 92, 255, 0.22);
+    }
+    .arc-sep {
+      font-size: 10px;
+      color: rgba(152, 160, 179, 0.48);
+    }
+    .hud-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 10px;
+      color: var(--muted);
+      font-family: var(--mono);
     }
     .coach-card {
       background: rgba(34, 193, 220, 0.09);
@@ -574,7 +624,7 @@
         A lightweight, private macOS floating copilot that listens locally to give realtime next-sentence suggestions and concise speech coaching during live meetings.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/xilu-wang/cue/releases/download/v0.3.9/Cue-0.3.9-arm64.dmg">
+        <a class="btn btn-primary" href="https://github.com/xilu-wang/cue/releases/download/v0.4.0/Cue-0.4.0-arm64.dmg">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -586,7 +636,7 @@
           All Releases
         </a>
       </div>
-      <div class="hero-meta">v0.3.9 · 18 MB DMG · Signed &amp; Notarized · Apple Silicon (M1–M5+) · macOS 14+</div>
+      <div class="hero-meta">v0.4.0 · 18 MB DMG · Signed &amp; Notarized · Auto-Updates · Apple Silicon (M1–M5+) · macOS 14+</div>
 
       <!-- Interactive HUD preview matching Cue's actual macOS UI -->
       <div class="preview-wrap">
@@ -610,11 +660,18 @@
             </div>
             <div class="say-card">
               <div class="say-label">
-                <span>SAY NEXT</span>
-                <span class="role-tag">↩ Reply to OTHER</span>
+                <span class="phase-pill">DEEP DIVE</span>
+                <span class="role-tag">↩ OTHER</span>
               </div>
-              <div class="cue-bar">⚡ Clarify timeline</div>
+              <div class="cue-headline">Get owner + ETA</div>
               <div class="say-text">“I’ll share the API latency benchmark before Friday so we can lock the launch scope.”</div>
+              <div class="arc-trail">
+                <span class="arc-pill next">Blockers</span>
+                <span class="arc-sep">›</span>
+                <span class="arc-pill">Owners</span>
+                <span class="arc-sep">›</span>
+                <span class="arc-pill">Recap</span>
+              </div>
             </div>
           </div>
 
@@ -630,6 +687,10 @@
               <div class="coach-rewrite">“Our cutoff is Friday — are there any blockers on the caching update?”</div>
             </div>
           </div>
+          <div class="hud-footer">
+            <span>● Ready · Local MLX</span>
+            <span>v0.4.0 · Start Over</span>
+          </div>
         </div>
         <div class="hud-caption">Interactive preview — toggle between Suggest and Coach modes</div>
       </div>
@@ -641,8 +702,8 @@
       <div class="grid-3">
         <div class="card">
           <div class="card-icon icon-purple">✦</div>
-          <h3>Realtime Say Next</h3>
-          <p>Get instant keyword cues (<strong>⚡</strong>) plus short, meeting-grounded next-sentence suggestions anchored to what you and others just discussed.</p>
+          <h3>Glanceable Forward Guidance</h3>
+          <p>Built for 0.3-second glances while talking: a calm 3–4 word cue, compact look-ahead arc (<strong>Blockers › Owners › Recap</strong>), and theme stickiness that stays steady until the topic actually shifts.</p>
         </div>
         <div class="card">
           <div class="card-icon icon-cyan">◉</div>
@@ -651,8 +712,8 @@
         </div>
         <div class="card">
           <div class="card-icon icon-green">⛨</div>
-          <h3>100% Local &amp; Private</h3>
-          <p>Runs completely on your Mac GPU with Parakeet STT and open-weight <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">xiluw/speech-coach-2b-mlx</a>. Audio never leaves your device.</p>
+          <h3>100% Local + Built-in Updates</h3>
+          <p>Runs completely on your Mac GPU with Parakeet STT and open-weight <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">xiluw/speech-coach-2b-mlx</a>. Signed one-click updates verify SHA-256 &amp; Developer ID automatically.</p>
         </div>
       </div>
     </section>
@@ -666,7 +727,7 @@
             <div class="step-num">1</div>
             <div>
               <strong>Download &amp; drag to Applications</strong>
-              <span>Open <code>Cue-0.3.9-arm64.dmg</code> and drag <strong>Cue.app</strong> into your <strong>Applications</strong> folder.</span>
+              <span>Open <code>Cue-0.4.0-arm64.dmg</code> and drag <strong>Cue.app</strong> into your <strong>Applications</strong> folder.</span>
             </div>
           </li>
           <li class="step-item">
@@ -686,12 +747,13 @@
         </ol>
 
         <div class="note-box">
-          <h4 style="color: #61e39a;">✓ Signed &amp; Notarized by Apple</h4>
-          <p>Verified with Developer ID &amp; Apple Notary Service — opens directly on macOS with zero Gatekeeper warnings, and permissions stay intact across updates.</p>
+          <h4 style="color: #61e39a;">✓ Signed, Notarized &amp; Auto-Updating</h4>
+          <p>Verified with Developer ID &amp; Apple Notary Service — zero Gatekeeper warnings, built-in SHA-256-verified in-app updates, and permissions stay intact across releases.</p>
           <ul class="req-list">
             <li>• Apple Silicon Mac (M1 / M2 / M3 / M4 / M5+)</li>
             <li>• macOS 14 Sonoma or newer</li>
             <li>• ~3.5 GB free disk space for local models</li>
+            <li>• Includes realtime model debug inspector (<code>/debug</code>)</li>
             <li>• 100% local after initial model download</li>
           </ul>
         </div>
@@ -706,7 +768,7 @@
         <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">Hugging Face Model</a>
       </div>
       <div class="checksum">
-        SHA-256 (Cue-0.3.9-arm64.dmg): 17a31d3a801d21a11178336551e03d2ede68f4d57b774c5a562cf5bc652a15e5
+        SHA-256 (Cue-0.4.0-arm64.dmg): 2af37e8043768dd437e999ab7df663fc2c77bdfdce9b7560d8568cb44a9f9ecc
       </div>
     </footer>
   </div>
