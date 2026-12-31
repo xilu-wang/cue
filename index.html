@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cue — Private Realtime Meeting Copilot &amp; Speech Coach for Mac</title>
+  <meta name="description" content="Cue is a 100% local, privacy-first macOS meeting copilot and speech coach powered by Apple Silicon MLX. Realtime Say Next suggestions and mic-only coaching." />
+  <meta property="og:title" content="Cue — Realtime Meeting Copilot for Mac" />
+  <meta property="og:description" content="100% local Say Next suggestions and speech coaching on Apple Silicon. Audio never leaves your Mac." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <style>
+    :root {
+      --bg: #0b0c12;
+      --surface: rgba(20, 22, 32, 0.88);
+      --surface-solid: #141620;
+      --surface-soft: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f3f4f8;
+      --muted: #98a0b3;
+      --purple: #9b5cff;
+      --purple-2: #635bff;
+      --cyan: #22c1dc;
+      --green: #38d37b;
+      --orange: #f59e0b;
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 50% -120px, rgba(155, 92, 255, 0.24), transparent 68%),
+        radial-gradient(640px 420px at 82% 8%, rgba(34, 193, 220, 0.12), transparent 64%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1040px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 18px rgba(155, 92, 255, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 46px 0 36px;
+    }
+    .hero-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(155, 92, 255, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #d6c5ff;
+      background: rgba(155, 92, 255, 0.13);
+      border: 1px solid rgba(155, 92, 255, 0.32);
+      margin-bottom: 18px;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    h1 {
+      margin: 0 auto;
+      max-width: 760px;
+      font-size: clamp(38px, 6vw, 60px);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      font-weight: 760;
+    }
+    h1 .grad {
+      background: linear-gradient(95deg, #c084fc, #7c8cff 48%, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      margin: 18px auto 0;
+      max-width: 580px;
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .cta-row {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(95deg, var(--purple), var(--purple-2) 60%, #1eaed4);
+      box-shadow: 0 10px 30px rgba(130, 88, 255, 0.34);
+    }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-secondary {
+      color: var(--text);
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.085); }
+    .hero-meta {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* Interactive HUD Preview */
+    .preview-wrap {
+      margin: 42px auto 0;
+      max-width: 440px;
+    }
+    .hud {
+      background: linear-gradient(180deg, rgba(28, 30, 42, 0.96), rgba(19, 21, 29, 0.97));
+      border: 1px solid rgba(155, 92, 255, 0.34);
+      border-radius: 18px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(155, 92, 255, 0.14);
+      transition: border-color 0.2s ease;
+    }
+    .hud.coach-mode { border-color: rgba(34, 193, 220, 0.38); }
+    .hud-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 11px;
+    }
+    .hud-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dot-cyan {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+    .hud-pill {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(56, 211, 123, 0.14);
+      border: 1px solid rgba(56, 211, 123, 0.36);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      margin-bottom: 11px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mode-btn.active-suggest {
+      background: linear-gradient(95deg, #9b5cff, #7c4dff);
+      color: #fff;
+    }
+    .mode-btn.active-coach {
+      background: linear-gradient(95deg, #22a7c7, #22c1dc);
+      color: #061318;
+    }
+    .metrics {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+    }
+    .metric {
+      font-size: 10.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .metric strong { color: var(--green); }
+    .metric.warn strong { color: var(--orange); }
+
+    .say-card {
+      background: rgba(155, 92, 255, 0.11);
+      border: 1px solid rgba(155, 92, 255, 0.34);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .say-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #d08bff;
+      margin-bottom: 7px;
+    }
+    .role-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: #7ee3ff;
+      background: rgba(34, 193, 220, 0.15);
+      border: 1px solid rgba(34, 193, 220, 0.3);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .cue-bar {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 650;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 3px 9px;
+      border-radius: 7px;
+      margin-bottom: 8px;
+    }
+    .say-text {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: #fff;
+    }
+    .coach-card {
+      background: rgba(34, 193, 220, 0.09);
+      border: 1px solid rgba(34, 193, 220, 0.34);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .coach-issue {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+    .coach-tip {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 9px;
+    }
+    .coach-rewrite {
+      font-size: 12px;
+      color: #c8d0df;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-style: italic;
+    }
+    .hud-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .hidden { display: none; }
+
+    /* Sections */
+    section {
+      padding: 64px 0 0;
+    }
+    .section-title {
+      font-size: clamp(24px, 3.2vw, 32px);
+      letter-spacing: -0.025em;
+      font-weight: 720;
+      margin: 0 0 8px;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 auto 32px;
+      max-width: 560px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+    .icon-purple { background: rgba(155, 92, 255, 0.16); color: #c49dff; }
+    .icon-cyan { background: rgba(34, 193, 220, 0.16); color: #5ce1f5; }
+    .icon-green { background: rgba(56, 211, 123, 0.16); color: #61e39a; }
+    .card h3 {
+      margin: 0 0 7px;
+      font-size: 16px;
+      font-weight: 660;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Install card */
+    .install-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .step-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 16px;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(155, 92, 255, 0.18);
+      color: #d7beff;
+      border: 1px solid rgba(155, 92, 255, 0.34);
+    }
+    .step-item strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 3px;
+    }
+    .step-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .step-item a { color: #5ce1f5; text-decoration: none; }
+    .step-item a:hover { text-decoration: underline; }
+
+    .note-box {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .note-box h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 660;
+      color: #fcd34d;
+    }
+    .note-box p {
+      margin: 0 0 10px;
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0a0b10;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #e5e7eb;
+    }
+    .cmd-row code {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .req-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 72px;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .checksum {
+      width: 100%;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: rgba(152, 160, 179, 0.72);
+      word-break: break-all;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .install-box { grid-template-columns: 1fr; }
+      .nav-links { gap: 14px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">
+        <img src="assets/icon.png" alt="Cue app icon" />
+        <span>Cue</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">Model</a>
+        <a href="https://github.com/xilu-wang/cue/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <img class="hero-icon" src="assets/icon.png" alt="Cue" />
+      <br />
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>100% Local on Apple Silicon · Zero Cloud Audio</span>
+      </div>
+      <h1>Say the right thing, <span class="grad">right on cue.</span></h1>
+      <p class="subtitle">
+        A lightweight, private macOS floating copilot that listens locally to give realtime next-sentence suggestions and concise speech coaching during live meetings.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/xilu-wang/cue/releases/download/v0.3.8/Cue-0.3.8-arm64.dmg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Download Cue for Mac
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/xilu-wang/cue/releases" target="_blank" rel="noopener">
+          All Releases
+        </a>
+      </div>
+      <div class="hero-meta">v0.3.8 · 17 MB DMG · Apple Silicon (M1–M5+) · macOS 14+</div>
+
+      <!-- Interactive HUD preview matching Cue's actual macOS UI -->
+      <div class="preview-wrap">
+        <div class="hud" id="hudPreview">
+          <div class="hud-header">
+            <div class="hud-status">
+              <span class="dot-cyan"></span>
+              <span>Listening</span>
+            </div>
+            <span class="hud-pill" id="hudAudioPill">Speakers ON</span>
+          </div>
+          <div class="mode-switch">
+            <button type="button" class="mode-btn active-suggest" id="btnSuggest">✦ Suggest</button>
+            <button type="button" class="mode-btn" id="btnCoach">Coach</button>
+          </div>
+
+          <div id="suggestPane">
+            <div class="metrics">
+              <span class="metric">PACE <strong>Good · 134</strong></span>
+              <span class="metric">FILLERS <strong>0 / 2</strong></span>
+            </div>
+            <div class="say-card">
+              <div class="say-label">
+                <span>SAY NEXT</span>
+                <span class="role-tag">↩ Reply to OTHER</span>
+              </div>
+              <div class="cue-bar">⚡ Clarify timeline</div>
+              <div class="say-text">“I’ll share the API latency benchmark before Friday so we can lock the launch scope.”</div>
+            </div>
+          </div>
+
+          <div id="coachPane" class="hidden">
+            <div class="metrics">
+              <span class="metric warn">PACE <strong>Slow · 108</strong></span>
+              <span class="metric">FILLERS <strong>1 / 4</strong></span>
+              <span class="metric">CLARITY <strong>4/5</strong></span>
+            </div>
+            <div class="coach-card">
+              <div class="coach-issue">A long lead-in delays the decision you’re asking for.</div>
+              <div class="coach-tip">💡 Lead with the deadline, then ask for blockers.</div>
+              <div class="coach-rewrite">“Our cutoff is Friday — are there any blockers on the caching update?”</div>
+            </div>
+          </div>
+        </div>
+        <div class="hud-caption">Interactive preview — toggle between Suggest and Coach modes</div>
+      </div>
+    </header>
+
+    <section id="features">
+      <h2 class="section-title">Built for live meetings, not transcripts afterward</h2>
+      <p class="section-sub">Fast, minimal, and strictly local — powered by a slimmed 4-bit MLX model fine-tuned for workplace speech.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon icon-purple">✦</div>
+          <h3>Realtime Say Next</h3>
+          <p>Get instant keyword cues (<strong>⚡</strong>) plus short, meeting-grounded next-sentence suggestions anchored to what you and others just discussed.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon icon-cyan">◉</div>
+          <h3>Mic-Only Speech Coach</h3>
+          <p>Tracks your speaking pace, filler words, and clarity score with concise rewrite tips right after each turn — strictly ignoring other speakers.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon icon-green">⛨</div>
+          <h3>100% Local &amp; Private</h3>
+          <p>Runs completely on your Mac GPU with Parakeet STT and open-weight <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">xiluw/speech-coach-2b-mlx</a>. Audio never leaves your device.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 class="section-title">Install in under a minute</h2>
+      <p class="section-sub">The DMG is only 17 MB. First launch automatically downloads the local models once — no account required.</p>
+      <div class="install-box">
+        <ol class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <strong>Download &amp; drag to Applications</strong>
+              <span>Open <code>Cue-0.3.8-arm64.dmg</code> and drag <strong>Cue.app</strong> into your <strong>Applications</strong> folder.</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <strong>Grant permissions</strong>
+              <span>Allow <strong>Microphone</strong> access (and optional <strong>Screen &amp; System Audio</strong> so Suggest mode can hear other participants).</span>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <strong>One-time local model setup</strong>
+              <span>Cue downloads <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">Cue 2B</a> (898 MB) and <a href="https://huggingface.co/senstella/parakeet-tdt-0.6b-v2-mlx" target="_blank" rel="noopener">Parakeet STT</a> (~2.3 GB) to <code>~/Library/Application Support/SpeechCoach/</code>.</span>
+            </div>
+          </li>
+        </ol>
+
+        <div class="note-box">
+          <h4>Early Beta Note (Gatekeeper)</h4>
+          <p>This beta build is ad-hoc signed (not yet Apple notarized). If macOS warns it can’t verify Cue, right-click <strong>Cue.app → Open</strong>, or run:</p>
+          <div class="cmd-row">
+            <code id="xattrCmd">xattr -cr /Applications/Cue.app</code>
+            <button type="button" class="copy-btn" data-copy="xattrCmd">Copy</button>
+          </div>
+          <ul class="req-list">
+            <li>• Apple Silicon Mac (M1 / M2 / M3 / M4 / M5+)</li>
+            <li>• macOS 14 Sonoma or newer</li>
+            <li>• ~3.5 GB free disk space for local models</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Cue by <a href="https://github.com/xilu-wang" target="_blank" rel="noopener" style="text-decoration:none;color:var(--text);">Xilu Wang</a></div>
+      <div class="footer-links">
+        <a href="https://github.com/xilu-wang/cue" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/xilu-wang/cue/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">Hugging Face Model</a>
+      </div>
+      <div class="checksum">
+        SHA-256 (Cue-0.3.8-arm64.dmg): 1acceb1f6c7e0884698b42a744e70787e58c3d39fe9f368c52705a5cefecdf0e
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const hud = document.getElementById("hudPreview");
+    const btnSuggest = document.getElementById("btnSuggest");
+    const btnCoach = document.getElementById("btnCoach");
+    const suggestPane = document.getElementById("suggestPane");
+    const coachPane = document.getElementById("coachPane");
+    const audioPill = document.getElementById("hudAudioPill");
+
+    function setMode(mode) {
+      const isCoach = mode === "coach";
+      hud.classList.toggle("coach-mode", isCoach);
+      suggestPane.classList.toggle("hidden", isCoach);
+      coachPane.classList.toggle("hidden", !isCoach);
+      btnSuggest.className = "mode-btn" + (isCoach ? "" : " active-suggest");
+      btnCoach.className = "mode-btn" + (isCoach ? " active-coach" : "");
+      audioPill.textContent = isCoach ? "Mic only" : "Speakers ON";
+    }
+    btnSuggest.addEventListener("click", () => setMode("suggest"));
+    btnCoach.addEventListener("click", () => setMode("coach"));
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent.trim());
+          const orig = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        } catch {}
+      });
+    });
+  </script>
+</body>
+</html>
