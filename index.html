@@ -586,7 +586,7 @@
           All Releases
         </a>
       </div>
-      <div class="hero-meta">v0.3.8 · 17 MB DMG · Apple Silicon (M1–M5+) · macOS 14+</div>
+      <div class="hero-meta">v0.3.8 · 18 MB DMG · Apple Silicon (M1–M5+) · macOS 14+</div>
 
       <!-- Interactive HUD preview matching Cue's actual macOS UI -->
       <div class="preview-wrap">
@@ -659,7 +659,7 @@
 
     <section id="install">
       <h2 class="section-title">Install in under a minute</h2>
-      <p class="section-sub">The DMG is only 17 MB. First launch automatically downloads the local models once — no account required.</p>
+      <p class="section-sub">The DMG is only 18 MB. First launch automatically downloads the local models once — no account required.</p>
       <div class="install-box">
         <ol class="step-list">
           <li class="step-item">
@@ -686,8 +686,10 @@
         </ol>
 
         <div class="note-box">
-          <h4>Early Beta Note (Gatekeeper)</h4>
-          <p>This beta build is ad-hoc signed (not yet Apple notarized). If macOS warns it can’t verify Cue, right-click <strong>Cue.app → Open</strong>, or run:</p>
+          <h4>Early Beta Note (Apple could not verify)</h4>
+          <p>This beta build isn’t Apple notarized yet. On first launch:</p>
+          <p style="margin-bottom:8px;"><strong>Option 1:</strong> Click <strong>Done</strong> on the popup → open <strong>System Settings → Privacy &amp; Security</strong> → scroll to <strong>Security</strong> → click <strong>Open Anyway</strong>.</p>
+          <p style="margin-bottom:8px;"><strong>Option 2 (Terminal):</strong> Run:</p>
           <div class="cmd-row">
             <code id="xattrCmd">xattr -cr /Applications/Cue.app</code>
             <button type="button" class="copy-btn" data-copy="xattrCmd">Copy</button>
@@ -709,7 +711,7 @@
         <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">Hugging Face Model</a>
       </div>
       <div class="checksum">
-        SHA-256 (Cue-0.3.8-arm64.dmg): 1acceb1f6c7e0884698b42a744e70787e58c3d39fe9f368c52705a5cefecdf0e
+        SHA-256 (Cue-0.3.8-arm64.dmg): 883078e1b15237115ee90cd6f534a71ce317121efa70cd420c8a1a132c5f2fb3
       </div>
     </footer>
   </div>
