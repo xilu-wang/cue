@@ -13,8 +13,8 @@ Private, realtime meeting copilot & speech coach for Apple Silicon Macs (`macOS 
 - **Built-in In-App Updater:** Checks GitHub Releases automatically, verifies SHA-256 + Developer ID signature/Team ID, updates `/Applications/Cue.app` atomically, and relaunches.
 - **Realtime Model Debug Inspector:** One-click bug icon opens `http://127.0.0.1:8081/debug` to inspect live prompts, chat templates, context, memory snapshots, raw streaming responses, and latency/TPS.
 
-## Latest Release (`v0.5.1` — Signed & Notarized)
-- File: `Cue-0.5.1-arm64.dmg` (`18 MB`, Apple Silicon `M1–M5+`, `macOS 14+`)
-- SHA-256: `06590be7da3ccf57f1af28a32cc764da3085057b02d91e03e5a7040ea0cfd0ac`
+## Latest Release (`v0.5.2` — Signed & Notarized)
+- File: `Cue-0.5.2-arm64.dmg` (`18 MB`, Apple Silicon `M1–M5+`, `macOS 14+`)
+- SHA-256: `21c31396f4085679eb814de517fa49ff7c7c5ce47328f4fcb4b2b377469eda50`
 - Signed with Apple Developer ID & notarized — opens cleanly with zero Gatekeeper warnings.
 - Ships with **Model `v3`** (`100%` JSON valid, native free-form intent + grounded keywords) and **auto-upgrades** local models on launch when newer Hugging Face revisions are published.
