@@ -271,86 +271,79 @@
     .metric.warn strong { color: var(--orange); }
 
     .say-card {
-      background: rgba(155, 92, 255, 0.11);
-      border: 1px solid rgba(155, 92, 255, 0.34);
-      border-radius: 12px;
-      padding: 12px;
+      background: linear-gradient(145deg, rgb(36, 31, 54), rgb(26, 28, 41));
+      border: 1px solid rgba(155, 92, 255, 0.32);
+      border-radius: 14px;
+      padding: 14px;
     }
     .say-label {
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: #d08bff;
-      margin-bottom: 7px;
-    }
-    .role-tag {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0;
-      color: #7ee3ff;
-      background: rgba(34, 193, 220, 0.15);
-      border: 1px solid rgba(34, 193, 220, 0.3);
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .cue-bar {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 650;
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.28);
-      padding: 3px 9px;
-      border-radius: 7px;
-      margin-bottom: 8px;
-    }
-    .phase-pill {
+      gap: 6px;
       font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #5ce1f5;
-      background: rgba(34, 193, 220, 0.16);
-      padding: 2px 7px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #c084fc;
+      margin-bottom: 10px;
+    }
+    .dot-purple {
+      width: 5.5px;
+      height: 5.5px;
       border-radius: 999px;
+      background: #a855f7;
     }
     .cue-headline {
       font-size: 16px;
       font-weight: 740;
       letter-spacing: -0.02em;
       color: #fff;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .say-text {
       font-size: 12.5px;
-      font-weight: 500;
-      line-height: 1.42;
-      color: rgba(243, 244, 248, 0.82);
+      font-weight: 450;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.78);
     }
-    .arc-trail {
+    .kw-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .kw-pill {
+      font-size: 10px;
+      font-weight: 500;
+      color: rgba(92, 225, 245, 0.92);
+      background: rgba(34, 193, 220, 0.10);
+      border: 1px solid rgba(34, 193, 220, 0.24);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .live-strip {
+      margin-top: 9px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border-left: 2.5px solid rgba(168, 85, 247, 0.65);
+    }
+    .live-role {
       display: flex;
       align-items: center;
       gap: 5px;
-      flex-wrap: wrap;
-      margin-top: 9px;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: rgba(192, 132, 252, 0.85);
+      margin-bottom: 3px;
     }
-    .arc-pill {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.06);
-      padding: 2.5px 7.5px;
-      border-radius: 999px;
-    }
-    .arc-pill.next {
-      color: #d8b4fe;
-      background: rgba(155, 92, 255, 0.22);
-    }
-    .arc-sep {
-      font-size: 10px;
-      color: rgba(152, 160, 179, 0.48);
+    .live-txt {
+      font-size: 11px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.72);
     }
     .hud-footer {
       display: flex;
@@ -624,7 +617,7 @@
         A lightweight, private macOS floating copilot that listens locally to give realtime next-sentence suggestions and concise speech coaching during live meetings.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/xilu-wang/cue/releases/download/v0.4.0/Cue-0.4.0-arm64.dmg">
+        <a class="btn btn-primary" href="https://github.com/xilu-wang/cue/releases/download/v0.5.0/Cue-0.5.0-arm64.dmg">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -636,7 +629,7 @@
           All Releases
         </a>
       </div>
-      <div class="hero-meta">v0.4.0 · 18 MB DMG · Signed &amp; Notarized · Auto-Updates · Apple Silicon (M1–M5+) · macOS 14+</div>
+      <div class="hero-meta">v0.5.0 · 18 MB DMG · Signed &amp; Notarized · Auto-Updates · Local MLX or BYO API · macOS 14+</div>
 
       <!-- Interactive HUD preview matching Cue's actual macOS UI -->
       <div class="preview-wrap">
@@ -654,24 +647,22 @@
           </div>
 
           <div id="suggestPane">
-            <div class="metrics">
-              <span class="metric">PACE <strong>Good · 134</strong></span>
-              <span class="metric">FILLERS <strong>0 / 2</strong></span>
-            </div>
             <div class="say-card">
               <div class="say-label">
-                <span class="phase-pill">DEEP DIVE</span>
-                <span class="role-tag">↩ OTHER</span>
+                <span class="dot-purple"></span>
+                <span>REPLY TO OTHER</span>
               </div>
-              <div class="cue-headline">Get owner + ETA</div>
-              <div class="say-text">“I’ll share the API latency benchmark before Friday so we can lock the launch scope.”</div>
-              <div class="arc-trail">
-                <span class="arc-pill next">Blockers</span>
-                <span class="arc-sep">›</span>
-                <span class="arc-pill">Owners</span>
-                <span class="arc-sep">›</span>
-                <span class="arc-pill">Recap</span>
+              <div class="cue-headline">Identify timeline gaps</div>
+              <div class="say-text">“What’s still missing from the timeline to coordinate across all GTM motions?”</div>
+              <div class="kw-row">
+                <span class="kw-pill">sales plays</span>
+                <span class="kw-pill">unified timeline</span>
+                <span class="kw-pill">GTM motions</span>
               </div>
+            </div>
+            <div class="live-strip">
+              <div class="live-role"><span class="dot-purple"></span>OTHER</div>
+              <div class="live-txt">I think we’re getting there on go-to-market motions and sales plays, but we haven’t seen it all together yet…</div>
             </div>
           </div>
 
@@ -688,8 +679,8 @@
             </div>
           </div>
           <div class="hud-footer">
-            <span>● Ready · Local MLX</span>
-            <span>v0.4.0 · Start Over</span>
+            <span>● Ready · Local MLX or BYO API</span>
+            <span>v0.5.0 · Start Over</span>
           </div>
         </div>
         <div class="hud-caption">Interactive preview — toggle between Suggest and Coach modes</div>
@@ -702,18 +693,18 @@
       <div class="grid-3">
         <div class="card">
           <div class="card-icon icon-purple">✦</div>
-          <h3>Glanceable Forward Guidance</h3>
-          <p>Built for 0.3-second glances while talking: a calm 3–4 word cue, compact look-ahead arc (<strong>Blockers › Owners › Recap</strong>), and theme stickiness that stays steady until the topic actually shifts.</p>
+          <h3>Calm, Glanceable Suggest</h3>
+          <p>Free-form coaching intent (<strong>Identify timeline gaps</strong>), a crisp suggested line, and clean live topic pills (<strong>sales plays</strong> · <strong>unified timeline</strong> · <strong>GTM motions</strong>) — zero clutter while talking.</p>
         </div>
         <div class="card">
-          <div class="card-icon icon-cyan">◉</div>
-          <h3>Mic-Only Speech Coach</h3>
-          <p>Tracks your speaking pace, filler words, and clarity score with concise rewrite tips right after each turn — strictly ignoring other speakers.</p>
+          <div class="card-icon icon-cyan">⚙</div>
+          <h3>Local MLX or Bring Your Own API</h3>
+          <p>Run 100% offline with <strong>speech-coach-2b-mlx</strong>, or switch anytime in Settings to OpenAI, Anthropic Claude, or any custom endpoint — with editable Suggest &amp; Coach prompts and Keychain-secured keys.</p>
         </div>
         <div class="card">
           <div class="card-icon icon-green">⛨</div>
-          <h3>100% Local + Built-in Updates</h3>
-          <p>Runs completely on your Mac GPU with Parakeet STT and open-weight <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">xiluw/speech-coach-2b-mlx</a>. Signed one-click updates verify SHA-256 &amp; Developer ID automatically.</p>
+          <h3>Private + One-Click Updates</h3>
+          <p>Local mic-only Coach mode tracks pace, fillers, and clarity strictly on your Mac. Signed in-app updates verify SHA-256 &amp; Developer ID automatically and relaunch cleanly.</p>
         </div>
       </div>
     </section>
@@ -727,7 +718,7 @@
             <div class="step-num">1</div>
             <div>
               <strong>Download &amp; drag to Applications</strong>
-              <span>Open <code>Cue-0.4.0-arm64.dmg</code> and drag <strong>Cue.app</strong> into your <strong>Applications</strong> folder.</span>
+              <span>Open <code>Cue-0.5.0-arm64.dmg</code> and drag <strong>Cue.app</strong> into your <strong>Applications</strong> folder.</span>
             </div>
           </li>
           <li class="step-item">
@@ -753,8 +744,8 @@
             <li>• Apple Silicon Mac (M1 / M2 / M3 / M4 / M5+)</li>
             <li>• macOS 14 Sonoma or newer</li>
             <li>• ~3.5 GB free disk space for local models</li>
+            <li>• Optional OpenAI / Claude / custom API keys (macOS Keychain)</li>
             <li>• Includes realtime model debug inspector (<code>/debug</code>)</li>
-            <li>• 100% local after initial model download</li>
           </ul>
         </div>
       </div>
@@ -768,7 +759,7 @@
         <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">Hugging Face Model</a>
       </div>
       <div class="checksum">
-        SHA-256 (Cue-0.4.0-arm64.dmg): 2af37e8043768dd437e999ab7df663fc2c77bdfdce9b7560d8568cb44a9f9ecc
+        SHA-256 (Cue-0.5.0-arm64.dmg): 5a1ad3c60e71c5e1bee09ed506277196da6067f2e3f153f7e2375cdf0b1b053c
       </div>
     </footer>
   </div>
