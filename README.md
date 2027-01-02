@@ -13,8 +13,8 @@ Private, realtime meeting copilot & speech coach for Apple Silicon Macs (`macOS 
 - **Built-in In-App Updater:** Checks GitHub Releases automatically, verifies SHA-256 + Developer ID signature/Team ID, updates `/Applications/Cue.app` atomically, and relaunches.
 - **Realtime Model Debug Inspector:** One-click bug icon opens `http://127.0.0.1:8081/debug` to inspect live prompts, chat templates, context, memory snapshots, raw streaming responses, and latency/TPS.
 
-## Latest Release (`v0.6.0` — Pure Native Swift + C++ Metal, Signed & Notarized)
-- File: `Cue-0.6.0-arm64.dmg` (`21 MB`, Apple Silicon `M1–M5+`, `macOS 14+`)
-- SHA-256: `eedeb50750078014657b827ebd6bec982bef979ca69e4c9c5ce9f5e0f8cecca4`
+## Latest Release (`v0.6.1` — Pure Native Swift + C++ Metal, Signed & Notarized)
+- File: `Cue-0.6.1-arm64.dmg` (`21 MB`, Apple Silicon `M1–M5+`, `macOS 14+`)
+- SHA-256: `7a438ead2d0c499a6c0024de8dcf88747c68a6991e8993e7951605663b72fca7`
 - **Zero Python / zero `uv`:** Native SwiftUI + `transcribe.cpp` Metal STT (`parakeet-unified-en-0.6b-Q8_0.gguf`, `731 MB`) + isolated `llama-server` Metal LLM (`speech-coach-2b-v3-Q4_K_M.gguf`, `1.0 GB`).
 - **~1.73 GiB** total first-launch download (down from ~3.3 GiB), auto-updates local models via `.llm_hf_revision`, and includes open-speaker echo gating in both `Coach` and `Suggest` modes.
