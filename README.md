@@ -2,19 +2,19 @@
 
 Private, realtime meeting copilot & speech coach for Apple Silicon Macs (`macOS 14+`).
 
-- **Download & Website:** https://xilu-wang.github.io/cue/
-- **Releases:** https://github.com/xilu-wang/cue/releases
-- **Open-Weight Model:** https://huggingface.co/xiluw/speech-coach-2b-mlx (Apache 2.0)
+- **Download & Website:** https://cue.certri-research.com/
+- **Direct Latest DMG:** https://cue.certri-research.com/download/latest
+- **Latest Release Metadata:** https://cue.certri-research.com/releases/latest.json
 
 ## Features
 - **Calm, Glanceable Suggest Mode:** Free-form coaching intent (`Identify timeline gaps`), concise suggested line, and clean live topic pills (`sales plays`, `unified timeline`, `GTM motions`).
-- **Local MLX or Bring Your Own API (`⚙` Settings):** Runs 100% offline with `speech-coach-2b-mlx`, or switch anytime to OpenAI, Anthropic Claude, or any custom OpenAI-compatible endpoint with editable **Suggest** & **Coach** prompts (keys stored in macOS Keychain).
+- **Local Metal or Bring Your Own API (`⚙` Settings):** Runs 100% offline with `speech-coach-2b-gguf` (`llama.cpp` Metal, ~75 ms warm TTFT), or switch anytime to OpenAI, Anthropic Claude, or any custom OpenAI-compatible endpoint with editable **Suggest** & **Coach** prompts (keys stored in macOS Keychain).
 - **Mic-only Speech Coach (`Coach` mode):** Pace, filler count, clarity score, and rewrite tips strictly analyzing your own mic input.
 - **Built-in In-App Updater:** Checks GitHub Releases automatically, verifies SHA-256 + Developer ID signature/Team ID, updates `/Applications/Cue.app` atomically, and relaunches.
 - **Realtime Model Debug Inspector:** One-click bug icon opens `http://127.0.0.1:8081/debug` to inspect live prompts, chat templates, context, memory snapshots, raw streaming responses, and latency/TPS.
 
-## Latest Release (`v0.5.2` — Signed & Notarized)
-- File: `Cue-0.5.2-arm64.dmg` (`18 MB`, Apple Silicon `M1–M5+`, `macOS 14+`)
-- SHA-256: `21c31396f4085679eb814de517fa49ff7c7c5ce47328f4fcb4b2b377469eda50`
-- Signed with Apple Developer ID & notarized — opens cleanly with zero Gatekeeper warnings.
-- Ships with **Model `v3`** (`100%` JSON valid, native free-form intent + grounded keywords) and **auto-upgrades** local models on launch when newer Hugging Face revisions are published.
+## Latest Release (`v0.6.0` — Pure Native Swift + C++ Metal, Signed & Notarized)
+- File: `Cue-0.6.0-arm64.dmg` (`21 MB`, Apple Silicon `M1–M5+`, `macOS 14+`)
+- SHA-256: `eedeb50750078014657b827ebd6bec982bef979ca69e4c9c5ce9f5e0f8cecca4`
+- **Zero Python / zero `uv`:** Native SwiftUI + `transcribe.cpp` Metal STT (`parakeet-unified-en-0.6b-Q8_0.gguf`, `731 MB`) + isolated `llama-server` Metal LLM (`speech-coach-2b-v3-Q4_K_M.gguf`, `1.0 GB`).
+- **~1.73 GiB** total first-launch download (down from ~3.3 GiB), auto-updates local models via `.llm_hf_revision`, and includes open-speaker echo gating in both `Coach` and `Suggest` modes.
