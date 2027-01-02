@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cue — Private Realtime Meeting Copilot &amp; Speech Coach for Mac</title>
-  <meta name="description" content="Cue is a 100% local, privacy-first macOS meeting copilot and speech coach powered by Apple Silicon MLX. Realtime Say Next suggestions and mic-only coaching." />
+  <meta name="description" content="Cue is a 100% local, privacy-first macOS meeting copilot and speech coach built in pure native Swift + C++ Metal (zero Python). Realtime Say Next suggestions and mic-only coaching." />
   <meta property="og:title" content="Cue — Realtime Meeting Copilot for Mac" />
   <meta property="og:description" content="100% local Say Next suggestions and speech coaching on Apple Silicon. Audio never leaves your Mac." />
   <meta property="og:type" content="website" />
@@ -600,8 +600,6 @@
       <div class="nav-links">
         <a href="#features">Features</a>
         <a href="#install">Install</a>
-        <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">Model</a>
-        <a href="https://github.com/xilu-wang/cue/releases" target="_blank" rel="noopener">Releases</a>
       </div>
     </nav>
 
@@ -617,7 +615,7 @@
         A lightweight, private macOS floating copilot that listens locally to give realtime next-sentence suggestions and concise speech coaching during live meetings.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/xilu-wang/cue/releases/download/v0.5.2/Cue-0.5.2-arm64.dmg">
+        <a class="btn btn-primary" href="https://cue.certri-research.com/releases/Cue-0.6.0-arm64.dmg">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
             <polyline points="7 10 12 15 17 10"/>
@@ -625,11 +623,11 @@
           </svg>
           Download Cue for Mac
         </a>
-        <a class="btn btn-secondary" href="https://github.com/xilu-wang/cue/releases" target="_blank" rel="noopener">
-          All Releases
+        <a class="btn btn-secondary" href="#install">
+          Install Guide
         </a>
       </div>
-      <div class="hero-meta">v0.5.2 · 18 MB DMG · Signed &amp; Notarized · Auto-Updates (App + Model) · macOS 14+</div>
+      <div class="hero-meta">v0.6.0 · 21 MB DMG · Pure Native Swift + Metal · Signed &amp; Notarized · macOS 14+</div>
 
       <!-- Interactive HUD preview matching Cue's actual macOS UI -->
       <div class="preview-wrap">
@@ -679,8 +677,8 @@
             </div>
           </div>
           <div class="hud-footer">
-            <span>● Ready · Local MLX or BYO API</span>
-            <span>v0.5.2 · Start Over</span>
+            <span>● Ready · Local Metal or BYO API</span>
+            <span>v0.6.0 · Start Over</span>
           </div>
         </div>
         <div class="hud-caption">Interactive preview — toggle between Suggest and Coach modes</div>
@@ -689,7 +687,7 @@
 
     <section id="features">
       <h2 class="section-title">Built for live meetings, not transcripts afterward</h2>
-      <p class="section-sub">Fast, minimal, and strictly local — powered by a slimmed 4-bit MLX model fine-tuned for workplace speech.</p>
+      <p class="section-sub">Pure native Swift + C++ Metal (zero Python) — powered by a slimmed GGUF model fine-tuned for workplace speech and quantized Parakeet STT.</p>
       <div class="grid-3">
         <div class="card">
           <div class="card-icon icon-purple">✦</div>
@@ -698,8 +696,8 @@
         </div>
         <div class="card">
           <div class="card-icon icon-cyan">⚙</div>
-          <h3>Local MLX or Bring Your Own API</h3>
-          <p>Run 100% offline with <strong>speech-coach-2b-mlx</strong>, or switch anytime in Settings to OpenAI, Anthropic Claude, or any custom endpoint — with editable Suggest &amp; Coach prompts and Keychain-secured keys.</p>
+          <h3>Local Metal or Bring Your Own API</h3>
+          <p>Run 100% offline with <strong>speech-coach-2b-gguf</strong> (~75 ms warm TTFT via <code>llama.cpp</code> Metal), or switch anytime in Settings to OpenAI, Anthropic Claude, or any custom endpoint — with editable prompts and Keychain-secured keys.</p>
         </div>
         <div class="card">
           <div class="card-icon icon-green">⛨</div>
@@ -711,14 +709,14 @@
 
     <section id="install">
       <h2 class="section-title">Install in under a minute</h2>
-      <p class="section-sub">The DMG is only 18 MB. First launch automatically downloads the local models once — no account required.</p>
+      <p class="section-sub">The DMG is only 21 MB (no Python runtime). First launch downloads the quantized GGUF models once — ~1.7 GB total, no account required.</p>
       <div class="install-box">
         <ol class="step-list">
           <li class="step-item">
             <div class="step-num">1</div>
             <div>
               <strong>Download &amp; drag to Applications</strong>
-              <span>Open <code>Cue-0.5.2-arm64.dmg</code> and drag <strong>Cue.app</strong> into your <strong>Applications</strong> folder.</span>
+              <span>Open <code>Cue-0.6.0-arm64.dmg</code> and drag <strong>Cue.app</strong> into your <strong>Applications</strong> folder.</span>
             </div>
           </li>
           <li class="step-item">
@@ -732,7 +730,7 @@
             <div class="step-num">3</div>
             <div>
               <strong>One-time local model setup</strong>
-              <span>Cue downloads <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">Cue 2B</a> (898 MB) and <a href="https://huggingface.co/senstella/parakeet-tdt-0.6b-v2-mlx" target="_blank" rel="noopener">Parakeet STT</a> (~2.3 GB) to <code>~/Library/Application Support/SpeechCoach/</code>.</span>
+              <span>Cue downloads <a href="https://huggingface.co/xiluw/speech-coach-2b-gguf" target="_blank" rel="noopener">Cue 2B GGUF</a> (1.0 GB) and <a href="https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf" target="_blank" rel="noopener">Parakeet Unified EN 0.6B</a> (731 MB) to <code>~/Library/Application Support/SpeechCoach/</code>.</span>
             </div>
           </li>
         </ol>
@@ -743,7 +741,7 @@
           <ul class="req-list">
             <li>• Apple Silicon Mac (M1 / M2 / M3 / M4 / M5+)</li>
             <li>• macOS 14 Sonoma or newer</li>
-            <li>• ~3.5 GB free disk space for local models</li>
+            <li>• ~2.0 GB free disk space for local GGUF models</li>
             <li>• Optional OpenAI / Claude / custom API keys (macOS Keychain)</li>
             <li>• Includes realtime model debug inspector (<code>/debug</code>)</li>
           </ul>
@@ -752,14 +750,14 @@
     </section>
 
     <footer>
-      <div>© 2026 Cue by <a href="https://github.com/xilu-wang" target="_blank" rel="noopener" style="text-decoration:none;color:var(--text);">Xilu Wang</a></div>
+      <div>© 2026 Cue</div>
       <div class="footer-links">
-        <a href="https://github.com/xilu-wang/cue" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/xilu-wang/cue/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://huggingface.co/xiluw/speech-coach-2b-mlx" target="_blank" rel="noopener">Hugging Face Model</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://cue.certri-research.com/download/latest">Download</a>
       </div>
       <div class="checksum">
-        SHA-256 (Cue-0.5.2-arm64.dmg): 21c31396f4085679eb814de517fa49ff7c7c5ce47328f4fcb4b2b377469eda50
+        SHA-256 (Cue-0.6.0-arm64.dmg): eedeb50750078014657b827ebd6bec982bef979ca69e4c9c5ce9f5e0f8cecca4
       </div>
     </footer>
   </div>
